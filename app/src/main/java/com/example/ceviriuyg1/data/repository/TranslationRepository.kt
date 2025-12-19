@@ -1,0 +1,80 @@
+package com.example.ceviriuyg1.data.repository
+
+import android.content.Context
+import com.example.ceviriuyg1.data.RetrofitInstance
+import com.example.ceviriuyg1.data.local.AppDatabase
+import com.example.ceviriuyg1.data.local.FavoriteTranslation
+import com.example.ceviriuyg1.data.remote.dto.TranslationRequest
+import kotlinx.coroutines.flow.Flow
+
+class TranslationRepository(context: Context) {
+
+    private val api = RetrofitInstance.api
+    private val apiKey = RetrofitInstance.apiKey
+    private val favoriteDao = AppDatabase.getDatabase(context).favoriteDao()
+
+    suspend fun translate(
+        text: String,
+        targetLang: String,
+        sourceLang: String? = null
+    ): Result<String> {
+        return try {
+            val request = TranslationRequest(
+                text = listOf(text),
+                target_lang = targetLang,
+                source_lang = sourceLang
+            )
+
+            val response = api.translate(apiKey, request)
+            Result.success(response.translations.first().text)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun translateWithDetection(
+        text: String,
+        targetLang: String,
+        sourceLang: String? = null
+    ): Result<Pair<String, String>> {
+        return try {
+            val request = TranslationRequest(
+                text = listOf(text),
+                target_lang = targetLang,
+                source_lang = sourceLang
+            )
+
+            val response = api.translate(apiKey, request)
+            val translation = response.translations.first()
+
+            Result.success(Pair(translation.text, translation.detected_source_language))
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    // FAVORİ İŞLEMLERİ
+    suspend fun addFavorite(favorite: FavoriteTranslation) {
+        favoriteDao.insertFavorite(favorite)
+    }
+
+    suspend fun removeFavorite(favorite: FavoriteTranslation) {
+        favoriteDao.deleteFavorite(favorite)
+    }
+
+    suspend fun removeFavoriteById(id: Int) {
+        favoriteDao.deleteFavoriteById(id)
+    }
+
+    fun getAllFavorites(): Flow<List<FavoriteTranslation>> {
+        return favoriteDao.getAllFavorites()
+    }
+
+    suspend fun isFavorite(sourceText: String, translatedText: String): Boolean {
+        return favoriteDao.getFavoriteByTexts(sourceText, translatedText) != null
+    }
+
+    suspend fun getFavoriteByTexts(sourceText: String, translatedText: String): FavoriteTranslation? {
+        return favoriteDao.getFavoriteByTexts(sourceText, translatedText)
+    }
+}
