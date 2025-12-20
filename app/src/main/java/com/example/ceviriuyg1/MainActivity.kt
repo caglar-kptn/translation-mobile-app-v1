@@ -261,7 +261,7 @@ fun TranslatorScreen(
                     )
 
                     Row {
-                        // MİKROFON BUTONU (YENİ)
+                        // MİKROFON BUTONU
                         IconButton(
                             onClick = {
                                 try {
@@ -323,7 +323,8 @@ fun TranslatorScreen(
                     ),
                     textStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp),
                     singleLine = false,
-                    maxLines = if (isLandscape) Int.MAX_VALUE else 8,
+                    // Yatay modda satır sayısını kısıtlamayalım, scroll çalışsın
+                    maxLines = Int.MAX_VALUE,
                     keyboardOptions = KeyboardOptions(
                         capitalization = KeyboardCapitalization.Sentences,
                         autoCorrect = false,
@@ -483,8 +484,7 @@ fun TranslatorScreen(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp)
-                .windowInsetsPadding(WindowInsets.ime),
+                .padding(16.dp), // windowInsetsPadding kaldırıldı, scroll halledecek
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Column(
@@ -501,7 +501,15 @@ fun TranslatorScreen(
                     color = Color.White
                 )
                 LanguageSelectionSection()
-                InputCardSection(Modifier.weight(1f).fillMaxWidth().defaultMinSize(minHeight = 150.dp))
+                // GİRİŞ KARTI (Sabit Yükseklik Verildi)
+                InputCardSection(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(220.dp) // Klavye açılınca ezilmemesi için sabit yükseklik
+                )
+
+                // Klavye açılınca altta boşluk kalsın ki yukarı kaydırabilsin
+                Spacer(modifier = Modifier.height(200.dp))
             }
 
             Column(
@@ -517,6 +525,7 @@ fun TranslatorScreen(
             }
         }
     } else {
+        // Dikey Mod
         Column(
             modifier = Modifier
                 .fillMaxSize()

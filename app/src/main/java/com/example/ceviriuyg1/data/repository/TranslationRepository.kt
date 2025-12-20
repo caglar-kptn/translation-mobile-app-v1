@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.Flow
 class TranslationRepository(context: Context) {
 
     private val api = RetrofitInstance.api
-    private val apiKey = RetrofitInstance.apiKey
     private val favoriteDao = AppDatabase.getDatabase(context).favoriteDao()
 
     suspend fun translate(
@@ -25,18 +24,21 @@ class TranslationRepository(context: Context) {
                 source_lang = sourceLang
             )
 
-            val response = api.translate(apiKey, request)
-            Result.success(response.translations.first().text)
+            val response = api.translate(request)
+            // Eğer liste boşsa hata fırlatmaması için güvenli çağrı yapalım
+            val translatedText = response.translations.firstOrNull()?.text ?: ""
+            Result.success(translatedText)
         } catch (e: Exception) {
             Result.failure(e)
         }
     }
 
+    // Değişiklik burada yapıldı: Dönüş tipi Pair<String, String?> oldu (İkincisi null olabilir)
     suspend fun translateWithDetection(
         text: String,
         targetLang: String,
         sourceLang: String? = null
-    ): Result<Pair<String, String>> {
+    ): Result<Pair<String, String?>> {
         return try {
             val request = TranslationRequest(
                 text = listOf(text),
@@ -44,10 +46,11 @@ class TranslationRepository(context: Context) {
                 source_lang = sourceLang
             )
 
-            val response = api.translate(apiKey, request)
+            val response = api.translate(request)
             val translation = response.translations.first()
 
-            Result.success(Pair(translation.text, translation.detected_source_language))
+            // DÜZELTME: detected_source_language -> detectedSourceLanguage olarak değiştirildi
+            Result.success(Pair(translation.text, translation.detectedSourceLanguage))
         } catch (e: Exception) {
             Result.failure(e)
         }

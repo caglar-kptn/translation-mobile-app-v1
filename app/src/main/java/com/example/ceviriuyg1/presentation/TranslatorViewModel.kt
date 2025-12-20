@@ -85,21 +85,28 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
             errorMessage = null
             showLanguageSuggestion = false
 
+            // Eğer kaynak dil "Otomatik" değilse, seçilen dili gönderelim.
+            // (Not: UI'da 'Otomatik' seçeneğin varsa onun kodunu kontrol etmelisin,
+            // şimdilik seçili olan sourceLang'i gönderiyoruz)
+            val langToSend = if (sourceLang == "Auto") null else sourceLang
+
             repository.translateWithDetection(
                 text = sourceText,
                 targetLang = targetLang,
-                sourceLang = null
+                sourceLang = langToSend // Düzeltildi: Artık null değil
             ).onSuccess { (result, detected) ->
                 translatedText = result
-                detectedLang = detected
 
-                if (detected.uppercase() != sourceLang.uppercase()) {
+                // DeepL eğer kaynak dili biz verirsek 'detected' bilgisini boş dönebilir.
+                // Eğer boş gelirse, kendi gönderdiğimiz dili detected kabul edelim.
+                detectedLang = detected ?: sourceLang
+
+                // Algılanan dil ile seçili dil farklı mı kontrolü (Sadece Auto moddaysa mantıklı olur)
+                if (detected != null && detected.uppercase() != sourceLang.uppercase()) {
                     showLanguageSuggestion = true
                 }
 
-                // Favori kontrolü
                 checkIfFavorited()
-
                 isLoading = false
             }.onFailure { error ->
                 errorMessage = error.message ?: "Bir hata oluştu"
