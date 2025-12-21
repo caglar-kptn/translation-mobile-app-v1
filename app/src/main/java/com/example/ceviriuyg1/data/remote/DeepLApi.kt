@@ -1,5 +1,5 @@
 package com.example.ceviriuyg1.data.remote
-
+//iletişim dosyası
 import com.example.ceviriuyg1.data.remote.dto.TranslationRequest
 import com.example.ceviriuyg1.data.remote.dto.TranslationResponse
 import retrofit2.http.Body

@@ -81,7 +81,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// --- RENK PALETİ VE GRADIENT ---
+
 val BackgroundGradient = Brush.verticalGradient(
     colors = listOf(
         Color(0xFF667EEA), // Açık Mor/Mavi
@@ -174,7 +174,7 @@ fun TranslatorScreen(
         }
     }
 
-    // --- SESLİ YAZMA (Speech-to-Text) ---
+    //  SESLİ YAZMA (Speech-to-Text)
     val speechRecognizerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -484,7 +484,7 @@ fun TranslatorScreen(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp), // windowInsetsPadding kaldırıldı, scroll halledecek
+                .padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Column(
@@ -501,11 +501,11 @@ fun TranslatorScreen(
                     color = Color.White
                 )
                 LanguageSelectionSection()
-                // GİRİŞ KARTI (Sabit Yükseklik Verildi)
+                // GİRİŞ KARTI
                 InputCardSection(
                     Modifier
                         .fillMaxWidth()
-                        .height(220.dp) // Klavye açılınca ezilmemesi için sabit yükseklik
+                        .height(220.dp)
                 )
 
                 // Klavye açılınca altta boşluk kalsın ki yukarı kaydırabilsin
@@ -728,7 +728,7 @@ fun DictionaryScreen(
     }
 }
 
-// --- MODERNİZE EDİLMİŞ FAVORİ KARTI ---
+
 @Composable
 fun FavoriteCard(
     favorite: FavoriteTranslation,
@@ -754,7 +754,7 @@ fun FavoriteCard(
                 verticalAlignment = Alignment.Top
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    // Kaynak Dil Etiketi (Mor)
+
                     LanguageBadge(text = "${sourceLang?.flag} ${sourceLang?.code}", color = Color(0xFF764BA2))
 
                     Icon(
@@ -764,7 +764,7 @@ fun FavoriteCard(
                         modifier = Modifier.size(16.dp).padding(horizontal = 4.dp)
                     )
 
-                    // Hedef Dil Etiketi (Turuncu)
+
                     LanguageBadge(text = "${targetLang?.flag} ${targetLang?.code}", color = Color(0xFFFF5E62))
                 }
 

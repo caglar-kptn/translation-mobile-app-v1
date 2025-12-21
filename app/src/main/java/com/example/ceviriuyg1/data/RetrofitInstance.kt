@@ -1,5 +1,5 @@
 package com.example.ceviriuyg1.data
-
+//DEEPL APİ YE GİRER ŞİFRE FALAN GİRİLİR
 import com.example.ceviriuyg1.BuildConfig
 import com.example.ceviriuyg1.data.remote.DeepLApi
 import okhttp3.Interceptor

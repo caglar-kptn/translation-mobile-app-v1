@@ -2,7 +2,7 @@ package com.example.ceviriuyg1.data.local
 
 import androidx.room.*
 import kotlinx.coroutines.flow.Flow
-
+//SQL KOMUTLARIYLA DATABASE E KAYDEDEN FONK
 @Dao
 interface FavoriteDao {
 

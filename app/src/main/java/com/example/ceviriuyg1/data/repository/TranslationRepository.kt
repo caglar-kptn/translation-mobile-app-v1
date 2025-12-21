@@ -1,5 +1,5 @@
 package com.example.ceviriuyg1.data.repository
-
+//VERİ NEREDEN GELİYOR ONU ANLAR
 import android.content.Context
 import com.example.ceviriuyg1.data.RetrofitInstance
 import com.example.ceviriuyg1.data.local.AppDatabase
@@ -25,7 +25,7 @@ class TranslationRepository(context: Context) {
             )
 
             val response = api.translate(request)
-            // Eğer liste boşsa hata fırlatmaması için güvenli çağrı yapalım
+
             val translatedText = response.translations.firstOrNull()?.text ?: ""
             Result.success(translatedText)
         } catch (e: Exception) {
@@ -33,7 +33,7 @@ class TranslationRepository(context: Context) {
         }
     }
 
-    // Değişiklik burada yapıldı: Dönüş tipi Pair<String, String?> oldu (İkincisi null olabilir)
+
     suspend fun translateWithDetection(
         text: String,
         targetLang: String,
@@ -49,7 +49,7 @@ class TranslationRepository(context: Context) {
             val response = api.translate(request)
             val translation = response.translations.first()
 
-            // DÜZELTME: detected_source_language -> detectedSourceLanguage olarak değiştirildi
+
             Result.success(Pair(translation.text, translation.detectedSourceLanguage))
         } catch (e: Exception) {
             Result.failure(e)

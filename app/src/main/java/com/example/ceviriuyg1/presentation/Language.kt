@@ -1,5 +1,5 @@
 package com.example.ceviriuyg1.presentation
-
+//DİLLER TUTULUR
 data class Language(
     val code: String,
     val name: String,

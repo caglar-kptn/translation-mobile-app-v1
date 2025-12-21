@@ -2,7 +2,7 @@ package com.example.ceviriuyg1.data.local
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-
+//tablo yapisi
 @Entity(tableName = "favorites")
 data class FavoriteTranslation(
     @PrimaryKey(autoGenerate = true)
